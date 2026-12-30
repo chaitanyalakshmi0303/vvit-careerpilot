@@ -2,7 +2,11 @@
 
 **AI-Powered Placement & Technical Interview Preparation Platform** built with Python, Streamlit, Google Gemini, Judge0 CE, Plotly, and SQLite.
 
-> **Repository:** https://github.com/chaitanyalakshmi0303/vvit-careerpilot
+## Live Demo
+
+- **Live Website:** https://vvit-careerpilot-app.streamlit.app/
+- **Status:** Deployed & Verified on Streamlit Community Cloud (HTTPS)
+- **GitHub Repository:** https://github.com/chaitanyalakshmi0303/vvit-careerpilot
 
 ---
 
@@ -136,8 +140,9 @@ docker run -p 8501:8501 --env-file .env vvit-careerpilot
 
 ### Live Deployment
 
-- **Platform:** Streamlit Community Cloud / Render
-- **Live URL:** _Pending account authorization & secrets configuration (see deployment report)_
+- **Platform:** Streamlit Community Cloud
+- **Live URL:** https://vvit-careerpilot-app.streamlit.app/
+- **Status:** Live & verified over HTTPS (all 8 views, guest entry, SQL Sandbox `3/3`, Company Intelligence `128` profiles, and Judge0 CE / Gemini AI integrations active)
 
 ---
 
