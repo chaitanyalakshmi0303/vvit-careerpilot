@@ -1,8 +1,13 @@
 venv/
+.venv/
 .env
 .env.*
+!.env.example
+.streamlit/secrets.toml
 users.db
 users.db-wal
 users.db-shm
 __pycache__/
 *.pyc
+.pytest_cache/
+.DS_Store

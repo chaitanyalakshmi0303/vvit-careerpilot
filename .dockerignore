@@ -1,0 +1,12 @@
+.git
+.gitignore
+venv
+.venv
+__pycache__
+*.pyc
+.env
+.env.*
+.streamlit/secrets.toml
+users.db*
+tests
+README.md

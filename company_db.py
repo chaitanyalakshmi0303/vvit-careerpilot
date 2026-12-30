@@ -35,8 +35,8 @@ def _create_company_record(
     salary_info: Optional[Dict[str, Any]] = None,
     internship_url: Optional[str] = None,
     graduate_url: Optional[str] = None,
-    last_verified: str = "2026-09-30",
-    source: str = "Official Company Careers Portal"
+    last_verified: str = "Reference Profile",
+    source: str = "Curated Public Careers Portal Directory"
 ) -> Dict[str, Any]:
     return {
         "name": name,
@@ -56,15 +56,15 @@ def _create_company_record(
         "hiring_status": hiring_status,
         "hiring_status_details": hiring_details,
         "seasonal_calendar": seasonal_cal or {
-            "August": ["Campus recruitment drives start"],
-            "September": ["Online Assessments & screening"],
-            "October": ["Technical and HR interviews"],
-            "January": ["Off-campus openings & internship onboarding"]
+            "August": ["Typical campus recruitment drives begin"],
+            "September": ["Common online assessment window"],
+            "October": ["Technical and HR interview season"],
+            "January": ["Common off-campus & internship cycle"]
         },
         "internships": internships or [],
         "fresher_jobs": fresher_jobs or [],
         "salary_information": salary_info or {
-            "SDE": {"range": "₹12–₹22 LPA", "base": "₹10–₹16 LPA", "variable": "₹2–₹4 LPA", "stock": "N/A", "confidence": "Medium", "source": "Placement Aggregates"}
+            "SDE": {"range": "Not verified — check official offer/portal", "base": "Varies by level & location", "variable": "Varies", "stock": "Varies", "confidence": "Unverified", "source": "Check official portal"}
         },
         "roles": roles
     }
@@ -113,24 +113,24 @@ COMPANY_DATABASE["Amazon"] = _create_company_record(
     industry="Cloud Computing, E-Commerce, Artificial Intelligence", hq="Seattle, Washington, USA",
     locations="Hyderabad, Bengaluru, Chennai, Pune, Delhi NCR",
     website="https://www.aboutamazon.com", career_url="https://amazon.jobs",
-    hiring_status="🟢 Hiring Now",
-    hiring_details="Active 2026/2027 6-month & 2-month SDE internship cycles, Amazon WOW pipelines, and on-campus full-time hires.",
+    hiring_status="📋 Check Official Portal",
+    hiring_details="Recurring 6-month & 2-month SDE internship cycles, Amazon WOW pipelines, and university hires. Verify live openings on amazon.jobs.",
     internship_url="https://amazon.jobs/en/business_categories/student-programs",
     graduate_url="https://amazon.jobs/en/job_categories/software-development",
     internships=[{
         "role": "Software Development Engineer (SDE) Intern",
         "eligibility": "B.Tech / M.Tech in CS, IT, ECE or related engineering disciplines",
-        "grad_year": "2026 / 2027", "duration": "6 Months (Jan–June) or 2 Months (Summer)",
-        "location": "Bengaluru / Hyderabad / Chennai", "stipend": "₹80,000 – ₹1,10,000 / month",
-        "status": "OPEN", "deadline": "Rolling / Batch-wise", "verified_date": "2026-09-30", "source_type": "Official Careers Portal"
+        "grad_year": "Recurring cycle", "duration": "6 Months (Jan–June) or 2 Months (Summer)",
+        "location": "Bengaluru / Hyderabad / Chennai", "stipend": "Varies by program (confirm on portal)",
+        "status": "CHECK PORTAL", "deadline": "Rolling / Batch-wise", "verified_date": "Reference Profile", "source_type": "Official Careers Portal"
     }],
     fresher_jobs=[{
         "role": "Software Development Engineer - I (SDE-1)",
-        "eligibility": "B.Tech/M.Tech/MCA with no active backlogs; CGPA >= 6.5 preferred",
-        "grad_year": "2025 / 2026", "experience": "0–1 Years", "location": "Hyderabad / Bengaluru",
-        "status": "OPEN", "verified_date": "2026-09-30", "source_type": "Official Careers Portal"
+        "eligibility": "B.Tech/M.Tech/MCA with no active backlogs; confirm cutoff per drive",
+        "grad_year": "Recurring cycle", "experience": "0–1 Years", "location": "Hyderabad / Bengaluru",
+        "status": "CHECK PORTAL", "verified_date": "Reference Profile", "source_type": "Official Careers Portal"
     }],
-    salary_info={"SDE": {"range": "₹32–₹48 LPA", "base": "₹16–₹22 LPA", "variable": "₹3–₹5 LPA", "stock": "₹13–₹21 LPA", "confidence": "High", "source": "Verified Offer Letters"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by band", "variable": "Varies", "stock": "RSUs typical", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("Very High"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -139,7 +139,7 @@ COMPANY_DATABASE["Google"] = _create_company_record(
     industry="Search, Cloud, Consumer Hardware, AI", hq="Mountain View, California, USA",
     locations="Bengaluru, Hyderabad, Gurugram, Mumbai, Pune",
     website="https://www.google.com", career_url="https://careers.google.com",
-    hiring_status="🟡 Some Relevant Openings",
+    hiring_status="📋 Check Official Portal",
     hiring_details="University Graduate roles and Student Training in Engineering Program (STEP) cohorts listed periodically.",
     internship_url="https://careers.google.com/jobs/results/?employment_type=INTERN&location=India",
     graduate_url="https://careers.google.com/jobs/results/?employment_type=FULL_TIME&location=India&q=University%20Graduate",
@@ -147,16 +147,16 @@ COMPANY_DATABASE["Google"] = _create_company_record(
         "role": "Software Engineering Intern (Summer / Winter)",
         "eligibility": "Enrolled in BS/B.Tech, MS/M.Tech in CS or related technical field",
         "grad_year": "2026 / 2027", "duration": "10–12 Weeks / 6 Months", "location": "Bengaluru / Hyderabad",
-        "stipend": "₹1,00,000 – ₹1,35,000 / month", "status": "UPCOMING PATTERN", "deadline": "Historically opens August-October",
-        "verified_date": "2026-09-30", "source_type": "Google Students Portal"
+        "stipend": "Varies by program (confirm on portal)", "status": "UPCOMING PATTERN", "deadline": "Historically opens August-October",
+        "verified_date": "Reference Profile", "source_type": "Google Students Portal"
     }],
     fresher_jobs=[{
         "role": "Software Engineer, Early Career",
-        "eligibility": "B.Tech/M.Tech with rigorous fundamentals in Algorithms and Operating Systems",
-        "grad_year": "2025 / 2026", "experience": "0–1 Years", "location": "Bengaluru / Hyderabad",
-        "status": "OPEN", "verified_date": "2026-09-30", "source_type": "Official Careers Portal"
+        "eligibility": "B.Tech/M.Tech with strong fundamentals in Algorithms and Operating Systems",
+        "grad_year": "Recurring cycle", "experience": "0–1 Years", "location": "Bengaluru / Hyderabad",
+        "status": "CHECK PORTAL", "verified_date": "Reference Profile", "source_type": "Official Careers Portal"
     }],
-    salary_info={"SDE": {"range": "₹38–₹55 LPA", "base": "₹18–₹26 LPA", "variable": "₹4–₹6 LPA", "stock": "₹16–₹25 LPA", "confidence": "High", "source": "Public Salary Records"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs typical", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("Extreme"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -165,21 +165,21 @@ COMPANY_DATABASE["Microsoft"] = _create_company_record(
     industry="Enterprise Software, Cloud Computing, Gaming, AI", hq="Redmond, Washington, USA",
     locations="Hyderabad, Bengaluru, Noida, Pune",
     website="https://www.microsoft.com", career_url="https://careers.microsoft.com",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="University Graduate and SDE intern roles open for Azure, Office 365, and Core Platform teams.",
     internship_url="https://careers.microsoft.com/students/us/en/indialocation",
     graduate_url="https://careers.microsoft.com/students/us/en/indialocation",
     internships=[{
         "role": "Software Engineering Intern", "eligibility": "Pursuing B.Tech / B.E / Dual Degree; CGPA >= 7.0",
         "grad_year": "2026 / 2027", "duration": "2 Months (Summer) / 6 Months", "location": "Hyderabad / Bengaluru / Noida",
-        "stipend": "₹80,000 – ₹1,25,000 / month", "status": "OPEN", "deadline": "Rolling", "verified_date": "2026-09-30", "source_type": "Official Careers Portal"
+        "stipend": "Varies by program (confirm on portal)", "status": "CHECK PORTAL", "deadline": "Rolling", "verified_date": "Reference Profile", "source_type": "Official Careers Portal"
     }],
     fresher_jobs=[{
         "role": "Software Engineer - Full Time", "eligibility": "B.Tech/M.Tech graduating batch",
-        "grad_year": "2025 / 2026", "experience": "0–1 Years", "location": "Hyderabad / Bengaluru / Noida",
-        "status": "OPEN", "verified_date": "2026-09-30", "source_type": "Official Careers Portal"
+        "grad_year": "Recurring cycle", "experience": "0–1 Years", "location": "Hyderabad / Bengaluru / Noida",
+        "status": "CHECK PORTAL", "verified_date": "Reference Profile", "source_type": "Official Careers Portal"
     }],
-    salary_info={"SDE": {"range": "₹28–₹44 LPA", "base": "₹15–₹20 LPA", "variable": "₹3–₹5 LPA", "stock": "₹10–₹19 LPA", "confidence": "High", "source": "Public Compensation Reports"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs typical", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("High"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -187,9 +187,9 @@ COMPANY_DATABASE["Apple"] = _create_company_record(
     name="Apple", primary_cat="Product", secondaries=["Consumer Hardware", "OS", "AI_ML", "Global MNC"],
     industry="Consumer Electronics, Mobile OS, Silicon, Cloud Services", hq="Cupertino, California, USA",
     locations="Hyderabad, Bengaluru", website="https://www.apple.com", career_url="https://jobs.apple.com",
-    hiring_status="🟡 Some Relevant Openings",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Software, iOS Frameworks, and Apple Maps engineering roles in Hyderabad & Bengaluru.",
-    salary_info={"SDE": {"range": "₹32–₹50 LPA", "base": "₹17–₹24 LPA", "variable": "₹3–₹5 LPA", "stock": "₹12–₹21 LPA", "confidence": "High", "source": "Aggregated Placement Records"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("Very High"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -197,9 +197,9 @@ COMPANY_DATABASE["Meta"] = _create_company_record(
     name="Meta", primary_cat="Product", secondaries=["AI_ML", "Social Media", "AR_VR", "Global MNC"],
     industry="Social Media, Virtual Reality, Artificial Intelligence", hq="Menlo Park, California, USA",
     locations="Bengaluru, Gurugram, Mumbai", website="https://about.meta.com", career_url="https://metacareers.com",
-    hiring_status="🟡 Some Relevant Openings",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Selective hiring for Infrastructure and AI research engineering teams.",
-    salary_info={"SDE": {"range": "₹35–₹58 LPA", "base": "₹18–₹26 LPA", "variable": "₹4–₹6 LPA", "stock": "₹15–₹26 LPA", "confidence": "High", "source": "Public Data"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("Extreme"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -207,9 +207,9 @@ COMPANY_DATABASE["Adobe"] = _create_company_record(
     name="Adobe", primary_cat="Product", secondaries=["Creative Software", "SaaS", "AI_ML", "Global MNC"],
     industry="Creative Software, Digital Experience, Cloud Documents", hq="San Jose, California, USA",
     locations="Noida, Bengaluru", website="https://www.adobe.com", career_url="https://www.adobe.com/careers.html",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Product Engineering and GenAI research internships listed for India campuses.",
-    salary_info={"SDE": {"range": "₹30–₹45 LPA", "base": "₹16–₹22 LPA", "variable": "₹3–₹5 LPA", "stock": "₹11–₹18 LPA", "confidence": "High", "source": "Campus Reports"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("High"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -217,9 +217,9 @@ COMPANY_DATABASE["Oracle"] = _create_company_record(
     name="Oracle", primary_cat="Product", secondaries=["Cloud", "DBMS", "Enterprise", "Global MNC"],
     industry="Enterprise Cloud Infrastructure, Relational Databases, Middleware", hq="Austin, Texas, USA",
     locations="Bengaluru, Hyderabad, Noida, Pune, Mumbai", website="https://www.oracle.com", career_url="https://www.oracle.com/careers/",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="OCI (Oracle Cloud Infrastructure) and Database engineering hiring actively for campus & off-campus.",
-    salary_info={"SDE": {"range": "₹18–₹30 LPA", "base": "₹14–₹20 LPA", "variable": "₹2–₹4 LPA", "stock": "₹4–₹8 LPA", "confidence": "High", "source": "Verified Records"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("High"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -227,9 +227,9 @@ COMPANY_DATABASE["Salesforce"] = _create_company_record(
     name="Salesforce", primary_cat="Product", secondaries=["SaaS", "Cloud", "CRM", "Global MNC"],
     industry="Enterprise Cloud, Customer Relationship Management, AI", hq="San Francisco, California, USA",
     locations="Hyderabad, Bengaluru, Mumbai, Gurugram, Jaipur", website="https://www.salesforce.com", career_url="https://careers.salesforce.com",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Associate Member of Technical Staff (AMTS) campus drives and intern programs active.",
-    salary_info={"SDE": {"range": "₹28–₹42 LPA", "base": "₹16–₹22 LPA", "variable": "₹3–₹5 LPA", "stock": "₹9–₹15 LPA", "confidence": "High", "source": "Campus Placement Cell"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("Very High"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -237,7 +237,7 @@ COMPANY_DATABASE["SAP"] = _create_company_record(
     name="SAP", primary_cat="Product", secondaries=["ERP", "Enterprise", "Cloud", "Global MNC"],
     industry="Enterprise Resource Planning, Business Software, Cloud Platforms", hq="Walldorf, Germany",
     locations="Bengaluru, Gurugram, Pune, Hyderabad, Mumbai", website="https://www.sap.com", career_url="https://jobs.sap.com",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="SAP Labs India Scholar programs and Associate Developer hiring active.",
     roles={"SDE": _std_sde_role("High")}
 )
@@ -246,9 +246,9 @@ COMPANY_DATABASE["Atlassian"] = _create_company_record(
     name="Atlassian", primary_cat="Product", secondaries=["DevTools", "SaaS", "Collaboration", "Global MNC"],
     industry="Collaboration Software, Developer Productivity (Jira, Confluence)", hq="Sydney, Australia",
     locations="Bengaluru (Remote-friendly India)", website="https://www.atlassian.com", career_url="https://www.atlassian.com/company/careers",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Graduate Software Engineer and Summer Intern openings actively listed.",
-    salary_info={"SDE": {"range": "₹35–₹55 LPA", "base": "₹18–₹26 LPA", "variable": "₹3–₹5 LPA", "stock": "₹14–₹24 LPA", "confidence": "High", "source": "Campus Verified"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs typical", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("Very High")}
 )
 
@@ -256,9 +256,9 @@ COMPANY_DATABASE["Uber"] = _create_company_record(
     name="Uber", primary_cat="Product", secondaries=["Mobility", "Distributed Systems", "Global MNC"],
     industry="Mobility, Logistics Platforms, High-Throughput Routing", hq="San Francisco, California, USA",
     locations="Bengaluru, Hyderabad", website="https://www.uber.com", career_url="https://www.uber.com/careers",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="SDE-1 and Summer Intern hiring for Core Rider, Driver, and FinTech platform teams.",
-    salary_info={"SDE": {"range": "₹34–₹52 LPA", "base": "₹18–₹24 LPA", "variable": "₹3–₹5 LPA", "stock": "₹13–₹23 LPA", "confidence": "High", "source": "Placement Cell"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("Very High")}
 )
 
@@ -266,9 +266,9 @@ COMPANY_DATABASE["Walmart Global Tech"] = _create_company_record(
     name="Walmart Global Tech", primary_cat="Product", secondaries=["Retail Tech", "E-Commerce", "Cloud", "Global MNC"],
     industry="Omnichannel Retail, Cloud Systems, Supply Chain Analytics", hq="Bentonville, Arkansas, USA",
     locations="Bengaluru, Chennai, Gurugram", website="https://tech.walmart.com", career_url="https://careers.walmart.com/technology",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Walmart CodeHers, off-campus drives, and campus recruitment for SDE-1 active.",
-    salary_info={"SDE": {"range": "₹24–₹34 LPA", "base": "₹14–₹18 LPA", "variable": "₹2–₹4 LPA", "stock": "₹6–₹12 LPA", "confidence": "High", "source": "Campus Reports"}},
+    salary_info={"SDE": {"range": "Indicative — check Levels.fyi / offer letter", "base": "Varies by level", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General public reference (unverified)"}},
     roles={"SDE": _std_sde_role("High"), "AI/ML Engineer": _std_aiml_role()}
 )
 
@@ -276,7 +276,7 @@ COMPANY_DATABASE["ServiceNow"] = _create_company_record(
     name="ServiceNow", primary_cat="Product", secondaries=["Enterprise", "SaaS", "Cloud", "Global MNC"],
     industry="Enterprise Workflow Automation, Cloud Platforms", hq="Santa Clara, California, USA",
     locations="Hyderabad, Bengaluru", website="https://www.servicenow.com", career_url="https://careers.servicenow.com",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Associate Software Engineer and internship cohorts active across Hyderabad and Bengaluru centers.",
     roles={"SDE": _std_sde_role("High")}
 )
@@ -285,7 +285,7 @@ COMPANY_DATABASE["Intuit"] = _create_company_record(
     name="Intuit", primary_cat="Product", secondaries=["FinTech", "SaaS", "AI_ML", "Global MNC"],
     industry="Financial Software, Tax & Accounting Automation (TurboTax, QuickBooks)", hq="Mountain View, California, USA",
     locations="Bengaluru", website="https://www.intuit.com", career_url="https://www.intuit.com/careers/",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Software Engineer 1 and Summer Internship drives actively recruiting in Bengaluru.",
     roles={"SDE": _std_sde_role("Very High")}
 )
@@ -294,7 +294,7 @@ COMPANY_DATABASE["Cisco"] = _create_company_record(
     name="Cisco", primary_cat="Product", secondaries=["Networking", "Cybersecurity", "Cloud", "Global MNC"],
     industry="Networking Hardware, Telecommunications, Cybersecurity, Cloud Infrastructure", hq="San Jose, California, USA",
     locations="Bengaluru, Chennai, Pune", website="https://www.cisco.com", career_url="https://jobs.cisco.com",
-    hiring_status="🟢 Hiring Now",
+    hiring_status="📋 Check Official Portal",
     hiring_details="Cisco Ideathon and campus university hiring for Technical Consulting & Software Engineers active.",
     roles={"SDE": _std_sde_role("High")}
 )
@@ -332,8 +332,8 @@ for p_name, p_hq, p_loc, p_url, p_dsa in other_products:
     COMPANY_DATABASE[p_name] = _create_company_record(
         name=p_name, primary_cat="Product", secondaries=["SaaS", "Cloud", "Global MNC"],
         industry="Enterprise Software, Web Scale Systems, Cloud", hq=p_hq, locations=p_loc,
-        website=p_url, career_url=p_url, hiring_status="🟢 Hiring Now",
-        hiring_details=f"Active engineering opportunities in {p_loc}.",
+        website=p_url, career_url=p_url, hiring_status="📋 Check Official Portal",
+        hiring_details=f"Live openings are not scraped automatically. Verify current engineering roles in {p_loc} directly on the official careers portal.",
         roles={"SDE": _std_sde_role(p_dsa)}
     )
 
@@ -374,9 +374,9 @@ for s_name, s_cat, s_tags, s_loc, s_url, s_dsa in indian_startups_and_unicorns:
     COMPANY_DATABASE[s_name] = _create_company_record(
         name=s_name, primary_cat=s_cat, secondaries=s_tags + ["Indian Tech"],
         industry="E-Commerce, FinTech, SaaS, Internet Platforms", hq=s_loc.split(",")[0], locations=s_loc,
-        website=s_url, career_url=s_url, hiring_status="🟢 Hiring Now",
-        hiring_details=f"Active engineering opportunities for {s_name} in {s_loc}.",
-        salary_info={"SDE": {"range": "₹18–₹35 LPA", "base": "₹14–₹24 LPA", "variable": "₹2–₹5 LPA", "stock": "ESOPs", "confidence": "High", "source": "Campus Reports"}},
+        website=s_url, career_url=s_url, hiring_status="📋 Check Official Portal",
+        hiring_details=f"Live openings are not fetched automatically. Check {s_name}'s official careers portal for current roles in {s_loc}.",
+        salary_info={"SDE": {"range": "Indicative: varies by band & ESOPs", "base": "Check portal/offers", "variable": "Varies", "stock": "ESOPs possible", "confidence": "Indicative", "source": "General industry range (unverified)"}},
         roles={"SDE": _std_sde_role(s_dsa), "AI/ML Engineer": _std_aiml_role()}
     )
 
@@ -405,9 +405,9 @@ for semi_name, semi_hq, semi_loc, semi_url, semi_dsa in semiconductor_companies:
     COMPANY_DATABASE[semi_name] = _create_company_record(
         name=semi_name, primary_cat="Semiconductor", secondaries=["Core Tech", "Hardware", "Embedded", "Global MNC"],
         industry="Semiconductors, VLSI, Silicon Design, Embedded Software, Microarchitecture", hq=semi_hq, locations=semi_loc,
-        website=semi_url, career_url=semi_url, hiring_status="🟢 Hiring Now",
-        hiring_details=f"System Software, Firmware, and Silicon Validation opportunities in {semi_loc}.",
-        salary_info={"SDE": {"range": "₹20–₹38 LPA", "base": "₹15–₹24 LPA", "variable": "₹3–₹5 LPA", "stock": "₹4–₹12 LPA", "confidence": "High", "source": "Campus Drives"}},
+        website=semi_url, career_url=semi_url, hiring_status="📋 Check Official Portal",
+        hiring_details=f"Typical domains include System Software, Firmware, and Silicon Validation in {semi_loc}. Verify live postings on the official portal.",
+        salary_info={"SDE": {"range": "Indicative: varies by track & degree", "base": "Check portal/offers", "variable": "Varies", "stock": "RSUs possible", "confidence": "Indicative", "source": "General industry range (unverified)"}},
         roles={"SDE": _std_sde_role(semi_dsa, mandatory=["C", "C++", "Data Structures", "Operating Systems", "Computer Architecture", "Linux"])}
     )
 
@@ -450,10 +450,10 @@ for s_name, s_cat, s_hq, s_loc, s_url, s_dsa in service_and_consulting:
     COMPANY_DATABASE[s_name] = _create_company_record(
         name=s_name, primary_cat=s_cat, secondaries=["IT Services", "Digital Solutions", "Global MNC"],
         industry="IT Services, Digital Transformation, Technology Consulting", hq=s_hq, locations=s_loc,
-        website=s_url, career_url=s_url, hiring_status="🟢 Hiring Now",
-        hiring_details=f"National NQT / off-campus and campus graduate engineering drives active across Indian delivery centers.",
+        website=s_url, career_url=s_url, hiring_status="📋 Check Official Portal",
+        hiring_details="Campus & national qualifier drives run seasonally across India delivery centers. Verify current schedules on the official careers page.",
         salary_info={
-            "SDE": {"range": "₹4.0–₹9.5 LPA", "base": "₹3.6–₹8.5 LPA", "variable": "₹40k–₹80k", "stock": "N/A", "confidence": "High", "source": "Official Campus Drives"}
+            "SDE": {"range": "Indicative: varies by track (e.g. Base vs Digital/Prime)", "base": "Check official drive", "variable": "Varies", "stock": "N/A", "confidence": "Indicative", "source": "General campus range (unverified)"}
         },
         roles={"SDE": _std_sde_role(s_dsa)}
     )
@@ -476,9 +476,9 @@ for b_name, b_hq, b_loc, b_url, b_dsa in banking_tech:
     COMPANY_DATABASE[b_name] = _create_company_record(
         name=b_name, primary_cat="Banking Tech", secondaries=["FinTech", "Global In-House Center (GCC)", "Financial Markets"],
         industry="Investment Banking, Financial Infrastructure, Electronic Trading, Wealth Management", hq=b_hq, locations=b_loc,
-        website=b_url, career_url=b_url, hiring_status="🟢 Hiring Now",
-        hiring_details=f"Summer Analyst and Full-Time Graduate Analyst technical roles in {b_loc}.",
-        salary_info={"SDE": {"range": "₹22–₹38 LPA", "base": "₹15–₹22 LPA", "variable": "₹3–₹6 LPA", "stock": "N/A", "confidence": "High", "source": "Verified Offers"}},
+        website=b_url, career_url=b_url, hiring_status="📋 Check Official Portal",
+        hiring_details=f"Typically runs Summer Analyst and Graduate Analyst cycles in {b_loc}. Confirm active deadlines on the official careers site.",
+        salary_info={"SDE": {"range": "Indicative: varies by division & location", "base": "Check portal/offers", "variable": "Bonus eligible", "stock": "N/A", "confidence": "Indicative", "source": "General industry range (unverified)"}},
         roles={"SDE": _std_sde_role(b_dsa)}
     )
 
@@ -572,18 +572,29 @@ def get_all_company_names() -> List[str]:
 def get_company_data(company_name: str) -> Optional[Dict[str, Any]]:
     return COMPANY_DATABASE.get(company_name)
 
+def get_database_stats() -> Dict[str, int]:
+    """Computes exact live counts from COMPANY_DATABASE."""
+    return {
+        "total": len(COMPANY_DATABASE),
+        "product": sum(1 for c in COMPANY_DATABASE.values() if c.get("primary_category") == "Product"),
+        "service_consulting": sum(1 for c in COMPANY_DATABASE.values() if c.get("primary_category") in ("Service", "Consulting")),
+        "startup_fintech": sum(1 for c in COMPANY_DATABASE.values() if c.get("primary_category") in ("Startup", "E-Commerce", "FinTech", "SaaS")),
+        "semiconductor": sum(1 for c in COMPANY_DATABASE.values() if c.get("primary_category") == "Semiconductor"),
+        "banking": sum(1 for c in COMPANY_DATABASE.values() if c.get("primary_category") == "Banking Tech"),
+    }
+
+
 def get_data_freshness_badge(date_str: str) -> str:
+    if not date_str or date_str == "Reference Profile":
+        return "📋 Curated Reference Profile — verify live openings on official portal"
     try:
         dt = datetime.strptime(date_str, "%Y-%m-%d")
         diff_days = (datetime.now() - dt).days
-        if diff_days <= 7:
-            return f"🟢 Fresh (Verified {date_str})"
-        elif diff_days <= 30:
-            return f"🟡 Review Needed (Checked {date_str})"
-        else:
-            return f"🔴 Historical Pattern ({date_str})"
+        if diff_days <= 14:
+            return f"🟡 Reviewed {date_str} — confirm live openings on portal"
+        return f"📋 Reference Snapshot ({date_str}) — verify live openings on official portal"
     except Exception:
-        return f"⚪ Date Unverified ({date_str})"
+        return "📋 Curated Reference Profile — verify live openings on official portal"
 
 def filter_companies_by_intent(
     query: str = "",
